@@ -2477,7 +2477,7 @@ function phone(){
   const submit=g=>{if(g==null)return;bid={idx:s.idx,g};sentAt=0;tick();draw()};
   function draw(){
     const p=joined(), mine=bid&&s&&bid.idx===s.idx?bid:null;
-    const k=[!!s,!!me.n,!!p,s&&s.phase,s&&s.idx,!!mine,p&&p.in,s&&s.phase==='lobby'&&p&&p.n].join();if(k===drawn)return;drawn=k;
+    const k=!me.n?'name':[!!s,!!me.n,!!p,s&&s.phase,s&&s.idx,!!mine,p&&p.in,s&&s.phase==='lobby'&&p&&p.n].join();if(k===drawn)return;drawn=k;
     if(!me.n){
       el.innerHTML=`${TITLE}<form class="card"><h2>Clock in</h2><label for="n">Your name</label><input type="text" id="n" maxlength="14" autocomplete="given-name" required><button>Join game ${esc(code)}</button></form>`;
       el.querySelector('form').onsubmit=e=>{e.preventDefault();const n=$('#n').value.trim();if(!n)return;me={id:me.id,n};save(key,me);sentAt=0;tick();draw()};return}
