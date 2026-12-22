@@ -2394,15 +2394,15 @@ const SB_URL='https://zehufxofibxnlgroqysi.supabase.co', SB_KEY='sb_publishable_
 // ---------- the prizes ----------
 // kind: bid = closest without going over, hl = higher or lower, pick = choose the price, show = final showcase
 const PRIZES=[
- {kind:'bid',art:'mug',name:'"World\'s Best Boss" mug, 15 oz',price:18.95,src:'NBC Store',blurb:'The only award a manager can buy for himself. And did.'},
- {kind:'hl',art:'stapler',name:'Swingline 747 stapler in red',price:24.99,alt:[34.99],src:'Staples',blurb:'Gelatin mold not included. Coworker\'s dignity not included either.'},
- {kind:'bid',art:'paper',name:'Case of copy paper, 10 reams',price:84.99,src:'Quill, Hammermill Copy Plus',blurb:'5,000 limitless sheets in a paperless world. Somebody in Scranton is crying happy tears.'},
- {kind:'pick',art:'watch',name:'Casio calculator watch',price:42.95,alt:[24.95,64.95],src:'Target seller, CA-53W',blurb:'For computing beet yields, overtime, and exactly how late Jim is.'},
- {kind:'bid',art:'grill',name:'George Foreman grill, 4 servings',price:46.99,src:'Target',blurb:'Perfect for bedside bacon. Please watch where you put your feet.'},
- {kind:'hl',art:'trophy',name:'Replica Dundie award, 6 name plates',price:39.99,alt:[29.99],src:'Target',blurb:'Best presented at a chain restaurant, over the objections of the other diners.'},
- {kind:'pick',art:'tv',name:'One month of Peacock Premium, with ads',price:12.99,alt:[9.99,15.99],src:'Peacock, since August 2026',blurb:'For your ninth full rewatch. You are not "just putting it on in the background."'},
- {kind:'bid',art:'bricks',name:'LEGO "The Office" set, original store price',price:119.99,src:'LEGO, set 21336, now retired',blurb:'1,164 pieces. Still a more functional workplace than the real one.'},
- {kind:'show',art:'chair,mug,tv',name:'The Corner Office Showcase',price:2839.98,src:'Chair $2,595 at Herman Miller, coffee maker $44.99 at NBC Store, Peacock $199.99 a year',blurb:'A Herman Miller Aeron chair, an Office coffee maker with two mugs, and a year of ad-free Peacock. Bid on all three together!'}];
+ {kind:'bid',art:'mug',name:'"World\'s Best Boss" mug',price:16.96,src:'Average of NBC Store, Target and Walmart',blurb:'The only award a manager can buy for himself. And did.'},
+ {kind:'hl',art:'stapler',name:'Swingline 747 stapler in red',price:22.01,alt:[29.99],src:'Average of Staples, Walmart and Office Depot',blurb:'Gelatin mold not included. Coworker\'s dignity not included either.'},
+ {kind:'bid',art:'paper',name:'Case of copy paper, 10 reams',price:78.03,src:'Hammermill Copy Plus, average of Walmart, Office Depot and Quill',blurb:'5,000 limitless sheets in a paperless world. Somebody in Scranton is crying happy tears.'},
+ {kind:'pick',art:'watch',name:'Casio calculator watch',price:40.28,alt:[23.64,61.37],src:'CA-53W, average of sellers on Walmart, Target and Newegg',blurb:'For computing beet yields, overtime, and exactly how late Jim is.'},
+ {kind:'bid',art:'grill',name:'George Foreman grill, 4 servings',price:42.74,src:'Average of Amazon, Home Depot, Target and Walmart',blurb:'Perfect for bedside bacon. Please watch where you put your feet.'},
+ {kind:'hl',art:'trophy',name:'Replica Dundie award, 6 name plates',price:39.99,alt:[29.99],src:'Same price at Target, Walmart and Michaels',blurb:'Best presented at a chain restaurant, over the objections of the other diners.'},
+ {kind:'pick',art:'tv',name:'One month of Peacock Premium, with ads',price:12.99,alt:[9.99,15.99],src:'Peacock, same price nationwide',blurb:'For your ninth full rewatch. You are not "just putting it on in the background."'},
+ {kind:'bid',art:'bricks',name:'LEGO "The Office" set, original store price',price:119.99,src:'LEGO set 21336, same price nationwide, now retired',blurb:'1,164 pieces. Still a more functional workplace than the real one.'},
+ {kind:'show',art:'chair,mug,tv',name:'The Corner Office Showcase',price:2837.98,src:'Chair $2,595, coffee maker $42.99 on average, Peacock $199.99',blurb:'A Herman Miller Aeron chair, an Office coffee maker with two mugs, and a year of ad-free Peacock. Bid on all three together!'}];
 
 const S=(b)=>`<svg viewBox="0 0 200 160" aria-hidden="true">${b}</svg>`;
 const ART={
@@ -2506,9 +2506,9 @@ function phone(){
 // ================= BIG SCREEN =================
 function host(){
   $('#host').hidden=false;const stage=$('#stage'),bar=$('#bar');
-  let g=load('tpid-host');
+  let g=load('tpid-host2');
   if(!g||Date.now()-g.at>6*36e5)g=fresh();
-  function fresh(){const c=load('tpid-setup');return{code:rid(4),at:Date.now(),phase:'lobby',idx:-1,players:{},bids:{},res:{},ends:0,secs:c?.secs||30,items:c?.items||PRIZES.map(p=>({...p,on:true})),stats:{}}}
+  function fresh(){const c=load('tpid-setup2');return{code:rid(4),at:Date.now(),phase:'lobby',idx:-1,players:{},bids:{},res:{},ends:0,secs:c?.secs||30,items:c?.items||PRIZES.map(p=>({...p,on:true})),stats:{}}}
   let closing=false,due=0;
   const list=()=>g.items.filter(i=>i.on), cur=()=>list()[g.idx];
   const alts=r=>r.kind==='pick'?[r.price,...r.alt].sort((a,b)=>a-b):r.alt;
@@ -2519,7 +2519,7 @@ function host(){
       round:r&&{kind:r.kind,name:r.name,art:r.art,alt:r.kind==='bid'||r.kind==='show'?null:alts(r)},
       ...(g.phase==='reveal'?{price:r.price,res:g.res}:{})};
   }
-  const push=()=>{due=Math.min(due,Date.now()+350)}, keep=()=>save('tpid-host',g);
+  const push=()=>{due=Math.min(due,Date.now()+350)}, keep=()=>save('tpid-host2',g);
   let send=link(g.code,true,onMsg);
   function onMsg(m){
     if(!m||typeof m.id!=='string'||m.id.length>12)return;
@@ -2573,7 +2573,7 @@ function host(){
       const prize=`<section class="card prize">${art(r.art)}<h2>${esc(r.name)}</h2><p>${esc(r.blurb||'')}</p></section>`;
       stage.innerHTML=prize+(g.phase==='ask'
        ?`<section class="ask"><p class="kind">Round ${g.idx+1} of ${list().length}</p><h2>${KIND[r.kind]}</h2>${r.kind==='hl'?`<p>Is the real price higher or lower than</p><div class="opts d"><span>${usd(r.alt[0])}</span></div>`:r.kind==='pick'?`<div class="opts d">${alts(r).map(a=>`<span>${usd(a)}</span>`).join('')}</div>`:''}<p class="d clock" id="clk"></p><p id="cnt" style="font-weight:900"></p><div class="names" id="ppl"></div></section>`
-       :`<section><p class="kind">The actual retail price is</p><p class="d price">${usd(r.price)}</p>${r.src?`<p>Price from ${esc(r.src)}</p>`:''}${rows()}<p style="margin-top:.8em"><b>Leaders:</b> ${ranked().slice(0,3).map(p=>`${esc(p.n)} ${p.s.toLocaleString()}`).join(', ')}</p></section>`);
+       :`<section><p class="kind">The actual retail price is</p><p class="d price">${usd(r.price)}</p>${r.src?`<p>${esc(r.src)}. Before sales tax.</p>`:''}${rows()}<p style="margin-top:.8em"><b>Leaders:</b> ${ranked().slice(0,3).map(p=>`${esc(p.n)} ${p.s.toLocaleString()}`).join(', ')}</p></section>`);
     }else{
       const t=ranked(),a=awards(t),spot=(p,l)=>`<div>${p?`<p>${l}</p><p class="d">${esc(p.n)}</p><p>${p.s.toLocaleString()} points</p>`:''}</div>`;
       stage.innerHTML=`<section><h2 style="font-size:2.4em;margin-bottom:.5em">${t[0]?esc(t[0].n)+' runs the branch!':'Game over'}</h2><div class="pod">${spot(t[1],'Assistant to the Winner')}${spot(t[0],'Regional Manager')}${spot(t[2],'Warehouse Legend')}</div></section><section class="aw"><h2>Employee awards</h2>${a.map(x=>`<div class="card"><b>${x[0]}</b>${x[1]}</div>`).join('')}</section>`;
@@ -2583,7 +2583,7 @@ function host(){
     if($('#ed'))$('#ed').onclick=setup;
     $('#fs').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen?.();
     $('#mu').onclick=e=>{mute=!mute;e.target.textContent=mute?'Sound off':'Sound on'};
-    $('#nw').onclick=e=>{const b=e.target;if(b.dataset.y){try{localStorage.removeItem('tpid-host')}catch{}location.reload()}else{b.dataset.y=1;b.textContent='Sure? Clears everyone';setTimeout(()=>{delete b.dataset.y;b.textContent='New game'},3000)}};
+    $('#nw').onclick=e=>{const b=e.target;if(b.dataset.y){try{localStorage.removeItem('tpid-host2')}catch{}location.reload()}else{b.dataset.y=1;b.textContent='Sure? Clears everyone';setTimeout(()=>{delete b.dataset.y;b.textContent='New game'},3000)}};
     people();
   }
   function awards(t){const st=t.map(p=>({...(g.stats[p.id]||{}),n:esc(p.n)})),o=[];
@@ -2592,7 +2592,7 @@ function host(){
     const q=t.map(p=>({n:esc(p.n),s:g.stats[p.id]})).filter(x=>x.s&&x.s.n>=Math.ceil(list().length/2)).sort((a,b)=>a.s.time/a.s.n-b.s.time/b.s.n)[0];if(q)o.push(['Did Not Read the Question',`${q.n} answered fastest, in ${(q.s.time/q.s.n).toFixed(1)} seconds on average.`]);
     return o.length?o:[['Participation','Everyone gets a pretzel.']]}
   function setup(){const d=$('#setup');
-    d.innerHTML=`<h2>Prizes</h2><p>Untick a round to skip it, or change a name or price. Prices were looked up on store sites and may have changed since.</p><div id="its"></div><div class="row"><button class="q" id="add" style="border:2px solid">Add your own prize</button><label>Seconds per round <select id="sec" style="width:auto">${[20,30,45,60].map(n=>`<option ${n===g.secs?'selected':''}>${n}</option>`).join('')}</select></label><button id="ok">Save</button><button class="q" id="rs">Restore original</button></div>`;
+    d.innerHTML=`<h2>Prizes</h2><p>Untick a round to skip it, or change a name or price. Prices are averages from stores that sell to North Carolina shoppers, before sales tax.</p><div id="its"></div><div class="row"><button class="q" id="add" style="border:2px solid">Add your own prize</button><label>Seconds per round <select id="sec" style="width:auto">${[20,30,45,60].map(n=>`<option ${n===g.secs?'selected':''}>${n}</option>`).join('')}</select></label><button id="ok">Save</button><button class="q" id="rs">Restore original</button></div>`;
     const line=(i,n)=>`<div class="it" data-n="${n}"><input type="checkbox" aria-label="Include" ${i.on?'checked':''}><input type="text" aria-label="Prize" maxlength="60" value="${esc(i.name)}"><input type="text" aria-label="Price" inputmode="decimal" value="${i.price||''}"><small>${KIND[i.kind]}</small></div>`;
     let tmp=g.items.map(i=>({...i}));const its=$('#its');its.innerHTML=tmp.map(line).join('');
     $('#add').onclick=()=>{tmp.push({kind:'bid',art:'box',name:'',price:0,on:true,blurb:'A one-of-a-kind item from this very office.'});its.insertAdjacentHTML('beforeend',line(tmp.at(-1),tmp.length-1));its.lastElementChild.querySelector('input[type=text]').focus()};
@@ -2601,7 +2601,7 @@ function host(){
         if(nm!==i.name||v!==i.price)i.src='';if(nm!==i.name){i.art='box';i.blurb='A one-of-a-kind item from this very office.'}i.name=nm;
         if(v&&v!==i.price){const f=x=>Math.max(.99,Math.round(v*x)-.01);i.price=v;if(i.kind==='hl')i.alt=[Math.random()<.5?f(1.35):f(.7)];if(i.kind==='pick')i.alt=[f(.6),f(1.5)]}
         i.on=c.checked&&!!i.name&&!!v});
-      tmp=tmp.filter(i=>i.name);tmp.sort((a,b)=>(a.kind==='show')-(b.kind==='show'));g.items=tmp;g.secs=+$('#sec').value;save('tpid-setup',{items:g.items,secs:g.secs});keep();d.close();draw()};
+      tmp=tmp.filter(i=>i.name);tmp.sort((a,b)=>(a.kind==='show')-(b.kind==='show'));g.items=tmp;g.secs=+$('#sec').value;save('tpid-setup2',{items:g.items,secs:g.secs});keep();d.close();draw()};
     d.showModal()}
   let ac,mute=false;
   function beep(f,len,at=0,type='triangle'){if(mute)return;try{ac??=new AudioContext();if(ac.state==='suspended')ac.resume();const o=ac.createOscillator(),v=ac.createGain(),t=ac.currentTime+at;o.type=type;o.frequency.value=f;v.gain.setValueAtTime(.16,t);v.gain.exponentialRampToValueAtTime(.001,t+len);o.connect(v).connect(ac.destination);o.start(t);o.stop(t+len)}catch{}}
