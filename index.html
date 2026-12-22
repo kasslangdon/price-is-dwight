@@ -2641,7 +2641,7 @@ function host(){
   function fresh(){const c=load('tpid-setup4');return{code:rid(4),at:Date.now(),phase:'lobby',idx:-1,players:{},bids:{},res:{},ends:0,secs:c?.secs||30,n:c?.n||10,items:c?.items||PRIZES.map(p=>({...p,on:true})),stats:{}}}
   // Each game draws a fresh set: prizes used in recent games wait until the rest have had a turn.
   const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
-  const near=(p,f)=>{const c=Math.round(p*100)%100;return[0,95,97,98,99].includes(c)?Math.max(0,Math.round(p*f))+(c?c/100-1:0):Math.round(p*f*100)/100};
+  const near=(p,f)=>{const c=Math.round(p*100)%100;return p>=6&&[0,95,97,98,99].includes(c)?Math.max(0,Math.round(p*f))+(c?c/100-1:0):Math.round(p*f*100)/100};
   const btw=(a,b)=>a+Math.random()*(b-a);
   function draws(pool,n,used){const f=pool.filter(i=>!used.includes(i.name)),old=pool.filter(i=>used.includes(i.name));
     return[...shuf(f.filter(i=>i.own)),...shuf(f.filter(i=>!i.own)),...shuf(old)].slice(0,n)}
@@ -2665,7 +2665,7 @@ function host(){
   }
   const W=id=>(g.w??={})[id]||{v:[]};
   const push=()=>{due=Math.min(due,Date.now()+350)}, keep=()=>save('tpid-host4',g);
-  let send=link(g.code,true,onMsg);
+  keep();let send=link(g.code,true,onMsg);
   function onMsg(m){
     if(!m||typeof m.id!=='string'||m.id.length>12)return;
     if(m.t==='join'){
