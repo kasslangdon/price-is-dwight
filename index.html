@@ -2522,6 +2522,9 @@ const job=p=>JOBS[p.j]||'';
 const WH=[100,15,70,40,85,25,60,5,95,45,80,30,55,10,90,35,65,20,75,50];
 const WHEEL=`<div class="wheel"><svg viewBox="-100 -100 200 200" aria-hidden="true"><circle r="99" fill="#27180d"/>${WH.map((v,i)=>`<g transform="rotate(${i*18})"><path d="M0 0L-14.7 -92.9A94 94 0 0 1 14.7 -92.9Z" fill="${v===100?'#fffdf6':['#c8281e','#f3c64a','#0f6b66','#472a16'][i%4]}" stroke="#27180d" stroke-width="1"/><text y="-68" text-anchor="middle" transform="rotate(90 0 -72)" font-family="Bowlby One,Impact,sans-serif" font-size="${v===100?15:13}" fill="${v===100?'#c8281e':i%4===1?'#27180d':'#fff'}">${v}</text></g>`).join('')}<circle r="22" fill="#fffdf6" stroke="#27180d" stroke-width="3"/><text y="7" text-anchor="middle" font-family="Bowlby One,Impact,sans-serif" font-size="20" fill="#c8281e">¢</text></svg><i></i></div>`;
 const SPIN=3300;
+const names=a=>a.length<2?a.join(''):a.length>4?`${a.slice(0,3).join(', ')} and ${a.length-3} more`:a.slice(0,-1).join(', ')+' and '+a.at(-1);
+// Place in the final standings. The spin-off winner goes ahead of anyone on the same score.
+const placeOf=(ps,id,w)=>{const m=ps[id],up=([k,o])=>o.s>m.s||(o.s===m.s&&k===w&&id!==w),e=Object.entries(ps);return{at:1+e.filter(up).length,tied:id===w?0:e.filter(([k,o])=>k!==id&&k!==w&&o.s===m.s).length}};
 function spinTo(w,v,fast){if(!w)return;const g=w.querySelector('svg'),c=+(g.dataset.r||0),t=-WH.indexOf(v)*18,n=c+(fast?0:1440)+(((t-c)%360)+360)%360;g.dataset.r=n;if(fast)g.style.transition='none';g.style.transform=`rotate(${n}deg)`;if(fast){g.getBoundingClientRect();g.style.transition=''}}
 const sum=w=>(w||[]).reduce((a,b)=>a+b,0);
 const SAY={
@@ -2574,7 +2577,7 @@ function phone(){
     el.innerHTML=`${TITLE}<form class="card"><h2>Join the game</h2><label for="c">Four-letter code from the big screen</label><input type="text" id="c" maxlength="4" autocomplete="off" autocapitalize="characters" required><button>Go</button></form><p class="mid"><a href="?host" style="color:inherit;font-weight:700">Running the game? Open the big screen</a></p>`;
     el.querySelector('form').onsubmit=e=>{e.preventDefault();location.search='?g='+encodeURIComponent($('#c').value.trim().toUpperCase())};return;
   }
-  const key='tpid-me-'+code;let me=load(key)||{id:rid(8),n:''}, edit=false, s=null, last=Date.now(), drawn='', bid=null, ends=0, sentAt=0, want=0, stay=false, shown=0, busy=0;
+  const key='tpid-me-'+code;let me=load(key)||{id:rid(8),n:''}, edit=false, s=null, last=Date.now(), drawn='', bid=null, ends=0, sentAt=0, want=0, owant=0, stay=false, shown=0, busy=0;
   const send=link(code,false,m=>{ if(m.t!=='state')return; s=m;last=Date.now();ends=last+m.left;warn('');tick();draw(); });
   const joined=()=>s&&s.players[me.id];
   function tick(){
@@ -2585,6 +2588,7 @@ function phone(){
       else if(s&&s.phase==='wheel'&&joined()&&!s.wdone&&want>(joined().w||[]).length){sentAt=now;send({t:'spin',id:me.id,n:want})}
       else if(s&&s.phase==='wheel'&&joined()&&!s.wdone&&stay&&!joined().st){sentAt=now;send({t:'stay',id:me.id})}
     }
+    if(s&&s.phase==='off'&&owant===s.off.r&&now-sentAt>2500&&s.off.ids.includes(me.id)&&!s.off.v[me.id]&&!s.off.w){sentAt=now;send({t:'off',id:me.id,r:owant})}
     const c=$('#pc');if(c)c.textContent=Math.max(0,Math.ceil((ends-now)/1000))+'s';
     if(now-last>9000){warn('Looking for the game. Is the big screen open?');last=now-3000;send.reopen&&send.reopen()}
   }
@@ -2601,10 +2605,20 @@ function phone(){
     $('#sp').hidden=!can;$('#sy').hidden=!can||!w.length;$('#sp').textContent=w.length?'Spin again':'Spin';
     $('#ws').textContent=spin||(wait&&!s.wdone)?'Round and round it goes…':!w.length?(s.wdone?'You missed the wheel.':'Get as close to 100 as you can without going over. You get up to two spins.'):t>100?`${w.join(' + ')} makes ${t}. Over 100, so no points. Tragic.`:s.wdone||!can?`${w.length>1?w.join(' + ')+' makes ':'You have '}${t}, worth ${(t*10+(t===100?500:0)).toLocaleString()} points${t===100?'. A perfect 100!':'.'}`:`You have ${t}. Spin again and risk it, or stay?`;
   }
+  let odone='';
+  function offUI(p){
+    const o=s.off,v=o.v[me.id],k='off'+o.r;
+    if(drawn!==k){drawn=k;owant=0;busy=0;odone='';el.innerHTML=`<div class="top"><span class="me">${face(p.a)}${esc(p.n)}</span><span id="pc"></span></div><h2 class="mid">Spin-off!</h2><div id="wh">${WHEEL}</div><div class="card mid"><p id="ws" style="font-weight:700"></p><button id="sp">Spin</button></div>`;
+      $('#sp').onclick=()=>{owant=o.r;sentAt=0;tick();draw()}}
+    if(v&&odone!==k){odone=k;busy=Date.now()+SPIN;spinTo($('#wh .wheel'),v);setTimeout(draw,SPIN+60)}
+    const spin=Date.now()<busy;$('#sp').hidden=!!v||owant===o.r||!!o.w;
+    $('#ws').textContent=spin||(!v&&owant===o.r)?'Round and round it goes…':o.w===me.id?`You spun ${v}. You win! Act surprised.`:o.w?`You spun ${v}. ${s.players[o.w]?.n||'Someone'} takes first place.`:v?`You spun ${v}. Watch the big screen!`:o.r>1?'You matched! Spin one more time. Highest number wins.':'You are tied for first! One spin each. Highest number wins.';
+  }
   function draw(){
+    if(me.n&&!edit&&s&&s.phase==='off'&&joined()&&s.off.ids.includes(me.id)){offUI(joined());return}
     if(me.n&&!edit&&s&&s.phase==='wheel'&&joined()){drawn='wheel';wheelUI(joined());return}
     const p=joined(), mine=bid&&s&&bid.idx===s.idx?bid:null;
-    if(!okLook(me.a))me.a=randLook();const k=!me.n||edit?'name':[!!s,!!me.n,!!p,s&&s.phase,s&&s.idx,!!mine,p&&p.in,s&&s.phase==='lobby'&&p&&p.n+p.j].join();if(k===drawn)return;drawn=k;
+    if(!okLook(me.a))me.a=randLook();const k=!me.n||edit?'name':[!!s,!!me.n,!!p,s&&s.phase,s&&s.idx,s&&s.off&&s.off.r+'-'+s.off.w,!!mine,p&&p.in,s&&s.phase==='lobby'&&p&&p.n+p.j].join();if(k===drawn)return;drawn=k;
     if(!me.n||edit){
       el.innerHTML=`${TITLE}<form class="card"><h2>${edit?'Change your look':'Clock in'}</h2>${edit?'':'<label for="n">Your name</label><input type="text" id="n" maxlength="14" autocomplete="given-name" required>'}<p>Make a cartoon of yourself, or be an office pet</p><div id="look"></div><button type="button" class="q" id="pt" data-i="9"></button><div class="mk">${LOOK.slice(0,9).map((l,i)=>`<button type="button" class="q" data-i="${i}">${l[0]}</button>`).join('')}</div><button type="button" class="q" id="sh">Surprise me</button><button>${edit?'Save my look':'Join game '+esc(code)}</button></form>`;
       const show=()=>{$('#look').innerHTML=face(me.a);const v=+me.a[9];$('#pt').textContent=v?`${PETS[v]} (tap for next)`:'Be a pet instead';const b=i=>el.querySelector(`.mk [data-i="${i}"]`);b(0).disabled=b(4).disabled=!!v;b(1).textContent=v?'Markings':'Hair';b(2).textContent=v?'Fur color':'Hair color'};show();
@@ -2627,8 +2641,9 @@ function phone(){
     if(s.phase==='reveal'){
       const x=s.res[me.id];
       el.innerHTML=head+`<div class="card mid"><p>The actual retail price is</p><p class="d big">${usd(s.price)}</p><h2>${!x?'No answer this time':x.p?'+'+x.p.toLocaleString()+' points':x.o?'You went over!':r.kind==='bid'||r.kind==='show'?'Outbid this time':'Not this time'}</h2><p>${!x?'Were you in the annex?':x.p?'Impressive. Even the beet farm is proud.':x.o?'Accounting would like a word.':'Back to the warehouse.'}</p></div>`;return}
-    const rank=Object.values(s.players).filter(o=>o.s>p.s).length+1;
-    el.innerHTML=`${TITLE}<div class="card mid"><div id="look">${face(p.a)}</div><p>You finished</p><p class="d big">#${rank}</p><h2>${rank===1?'Regional Manager!':rank===2?'Assistant to the Winner':'Still employed'}</h2><p class="jobt">${job(p)}</p><p>${p.s.toLocaleString()} points</p></div>`;
+    if(s.phase==='off'){const o=s.off,nm=id=>esc(s.players[id]?.n||'Someone');el.innerHTML=head+`<div class="card mid"><h2>Spin-off!</h2><p>${o.w?`${nm(o.w)} wins the spin-off!`:`${names(o.ids.map(nm))} are tied for first. Watch the big screen and pick a side.`}</p></div>`;return}
+    const{at:rank,tied}=placeOf(s.players,me.id,s.off?.w);
+    el.innerHTML=`${TITLE}<div class="card mid"><div id="look">${face(p.a)}</div><p>${tied?'You tied for':'You finished'}</p><p class="d big">#${rank}</p><h2>${rank===1?'Regional Manager!':rank===2?'Assistant to the Winner':'Still employed'}</h2><p class="jobt">${job(p)}</p><p>${p.s.toLocaleString()} points</p></div>`;
   }
   draw();
 }
@@ -2656,12 +2671,12 @@ function host(){
   let closing=false,due=0;
   const list=()=>g.deck||(deal(),g.deck), cur=()=>list()[g.idx];
   const alts=r=>r.kind==='pick'?[r.price,...r.alt].sort((a,b)=>a-b):r.alt;
-  const ranked=()=>Object.entries(g.players).map(([id,p])=>({id,...p})).sort((a,b)=>b.s-a.s);
+  const ranked=()=>{const w=g.off?.w;return Object.entries(g.players).map(([id,p])=>({id,...p})).sort((a,b)=>b.s-a.s||(b.id===w)-(a.id===w))};
   function state(){
     const r=cur(),pl={};for(const[id,p]of Object.entries(g.players))pl[id]={n:p.n,s:p.s,a:p.a,j:p.j,in:id in g.bids,...(g.phase==='wheel'?{w:(W(id)).v,st:W(id).st}:{})};
-    return{t:'state',phase:g.phase,wdone:g.wdone,idx:g.idx,total:list().length,left:Math.max(0,g.ends-Date.now()),players:pl,
+    return{t:'state',phase:g.phase,wdone:g.wdone,idx:g.idx,total:list().length,left:Math.max(0,(g.phase==='off'?g.off.ends:g.ends)-Date.now()),players:pl,
       round:r&&{kind:r.kind,name:r.name,art:r.art,alt:r.kind==='bid'||r.kind==='show'?null:alts(r)},
-      ...(g.phase==='reveal'?{price:r.price,res:g.res}:{})};
+      ...(g.off?{off:g.off}:{}),...(g.phase==='reveal'?{price:r.price,res:g.res}:{})};
   }
   const W=id=>(g.w??={})[id]||{v:[]};
   const push=()=>{due=Math.min(due,Date.now()+350)}, keep=()=>save('tpid-host4',g);
@@ -2680,6 +2695,7 @@ function host(){
       if(m.t==='spin'&&m.n===W(m.id).v.length+1&&m.n<3&&!W(m.id).st&&sum(W(m.id).v)<100)spin(m.id);
       if(m.t==='stay'&&W(m.id).v.length&&!W(m.id).st){g.w[m.id].st=1;keep();board();push();allSpun()}
     }
+    if(m.t==='off'&&g.phase==='off'&&!g.off.w&&m.r===g.off.r&&g.off.ids.includes(m.id)&&!g.off.v[m.id])offSpin(m.id);
     if(m.t==='bid'&&g.phase==='ask'&&m.idx===g.idx&&g.players[m.id]&&!(m.id in g.bids)){
       const k=cur().kind,ok=k==='hl'?m.g==='h'||m.g==='l':typeof m.g==='number'&&m.g>0&&m.g<1e7;if(!ok)return;
       g.bids[m.id]=m.g;(g.stats[m.id]??={over:0,time:0,n:0});g.stats[m.id].time+=Math.max(0,(Date.now()-g.began)/1000);g.stats[m.id].n++;
@@ -2699,18 +2715,35 @@ function host(){
   function endWheel(){
     if(g.wdone)return;const late=Object.keys(g.players).filter(id=>!W(id).v.length);
     if(late.length){late.forEach(spin);clearTimeout(wtimer);wtimer=setTimeout(()=>{wtimer=0;endWheel()},SPIN+600);say('Some of you froze, so I spun for you. You are welcome.');return}
-    clearTimeout(wtimer);wtimer=0;g.wdone=true;let best=null;
-    for(const[id,p]of Object.entries(g.players)){const t=sum(W(id).v);if(t<=100){p.s+=t*10+(t===100?500:0);if(!best||t>best[1])best=[p.n,t]}}
-    keep();draw();due=0;say(best?`${esc(best[0])} came closest with ${best[1]}${best[1]===100?'. A perfect 100! I need to sit down':''}. Now, the final showcase!`:'Everybody went over. Every single person. Incredible.');fanfare()}
+    clearTimeout(wtimer);wtimer=0;g.wdone=true;let best=[],top=-1;
+    for(const[id,p]of Object.entries(g.players)){const t=sum(W(id).v);if(t<=100){p.s+=t*10+(t===100?500:0);if(t>top){top=t;best=[]}if(t===top)best.push(esc(p.n))}}
+    keep();draw();due=0;say(best.length?`${names(best)} came closest with ${top}${top===100?'. A perfect 100! I need to sit down':''}. Now, the final showcase!`:'Everybody went over. Every single person. Incredible.');fanfare()}
   function board(){const b=$('#wb');if(!b)return;const now=Date.now(),e=Object.entries(g.players).map(([id,p])=>{const x=W(id),t=sum(x.v),sp=!g.wdone&&x.t&&now-x.t<SPIN;return{p,t,sp,n:x.v.length,ok:t<=100}});
     if(g.wdone)e.sort((a,b)=>(b.ok?b.t:-1)-(a.ok?a.t:-1));b.classList.toggle('many',e.length>12);
     b.innerHTML=e.map(x=>`<div class="${x.n&&!x.sp&&!x.ok?'bust':x.t===100&&!x.sp?'hit':''}">${face(x.p.a)}<span>${esc(x.p.n)}</span><b>${x.sp?'…':!x.n?'':x.ok?x.t:'Over'}</b></div>`).join('')}
+  // ---- the spin-off, only when first place is tied: one spin each, highest number wins, repeat if they match
+  let ocur=null;
+  function startOff(ids,n=1){Object.assign(g,{phase:'off',off:{ids,r:n,v:{},at:0,ends:Date.now()+30000}});queue=[];ocur=null;wbusy=0;keep();draw();due=0;fanfare()}
+  function offSpin(id){const o=g.off;o.v[id]=WH[rnd(20)];o.at=Date.now();queue.push([id,o.v[id]]);[0,.12,.26,.44,.7,1.05,1.5,2.1].forEach(a=>beep(520,.04,a,'square'));keep();offBoard();push()}
+  const offLate=()=>g.off.ids.filter(id=>!g.off.v[id]).forEach(offSpin);
+  function offTick(now){
+    const o=g.off,c=$('#clk');if(o.w)return;if(c)c.textContent=Math.max(0,Math.ceil((o.ends-now)/1000))+' seconds';
+    if(now>wbusy){if(ocur){const v=o.v[ocur];say(`${esc(g.players[ocur].n)} spun ${v}.`);ocur=null;wbusy=now+1100;offBoard();return}
+      if(queue.length){const[id,v]=queue.shift();ocur=id;wbusy=now+SPIN;spinTo($('#bw .wheel'),v);say(`${esc(g.players[id].n)} is spinning…`);offBoard();return}
+      if(o.ids.every(id=>o.v[id])){if(now<o.at+SPIN+900)return;const m=Math.max(...o.ids.map(id=>o.v[id])),t=o.ids.filter(id=>o.v[id]===m);
+        if(t.length>1){startOff(t,o.r+1);say(`${names(t.map(id=>esc(g.players[id].n)))} matched with ${m}! Unbelievable. Spin again.`)}
+        else{o.w=t[0];keep();draw();due=0;fanfare()}return}
+      if(now>o.ends)offLate()}}
+  function offBoard(){const b=$('#wb');if(!b)return;const o=g.off;
+    b.innerHTML=o.ids.map(id=>{const p=g.players[id],hid=id===ocur||queue.some(q=>q[0]===id);return`<div class="${id===o.w?'hit':''}">${face(p.a)}<span>${esc(p.n)}</span><b>${hid?'…':o.v[id]||''}</b></div>`}).join('')}
   function next(){
+    if(g.phase==='off'&&!g.off.w)return offLate();
     if(g.phase==='ask')return reveal();
     if(g.phase==='lobby')markUsed();
     if(g.phase==='wheel'&&!g.wdone)return endWheel();
     const up=list()[g.idx+1];if(!g.wheeled&&g.phase!=='final'&&Object.keys(g.players).length&&(!up||up.kind==='show'))return startWheel();
     if(g.phase==='final')return;
+    if(g.phase!=='off'&&g.idx+1>=list().length){const t=ranked().filter((p,i,a)=>p.s===a[0].s);if(t.length>1)return startOff(t.map(p=>p.id))}
     closing=false;g.idx++;g.bids={};g.res={};
     if(g.idx>=list().length){g.phase='final';fanfare()}else{g.phase='ask';g.began=Date.now();g.ends=g.began+(g.secs+(cur().kind==='show'?15:0))*1000}
     keep();draw();due=0;
@@ -2751,12 +2784,16 @@ function host(){
        :`<section>${mc(cheer())}<p class="kind">The actual retail price is</p><p class="d price">${usd(r.price)}</p>${r.src?`<p>${esc(r.src)}. Before sales tax.</p>`:''}${rows()}<p style="margin-top:.8em"><b>Leaders:</b> ${ranked().slice(0,3).map(p=>`${esc(p.n)} ${p.s.toLocaleString()}`).join(', ')}</p></section>`);
     }else if(g.phase==='wheel'){
       stage.innerHTML=`<section id="bw">${WHEEL}</section><section>${mc('Everybody spins! Grab your phone. Closest to 100 without going over, and you may spin twice.')}<h2 style="font-size:2.1em">${g.wdone?'Wheel results':'Spin the wheel'}</h2><p>${g.wdone?'Points added: ten times your number, plus 500 for a perfect 100.':`Time left: <b id="clk"></b>`}</p><div id="wb"></div></section>`;board();
+    }else if(g.phase==='off'){
+      const o=g.off,nm=id=>esc(g.players[id].n);
+      stage.innerHTML=`<section id="bw">${WHEEL}</section><section>${mc(o.w?`<b>${nm(o.w)} wins the spin-off!</b> The branch has a manager.`:`${names(o.ids.map(nm))} are tied for first! There can only be one Regional Manager.`)}<h2 style="font-size:2.1em">${o.w?'Tie broken':o.r>1?'Spin-off, again!':'Spin-off!'}</h2><p>${o.w?'Highest spin takes first place.':`One spin each. Highest number wins. Time left: <b id="clk"></b>`}</p><div id="wb"></div></section>`;
+      if(o.w)spinTo($('#bw .wheel'),o.v[o.w],true);offBoard();
     }else{
-      const t=ranked(),a=awards(t),spot=(p,l)=>`<div>${p?`${face(p.a)}<p>${l}</p><p class="d">${esc(p.n)}</p><p style="font-size:.8em">${job(p)}</p><p>${p.s.toLocaleString()} points</p>`:''}</div>`;
-      stage.innerHTML=`<section>${mc(t[0]?`<b>${esc(t[0].n)} runs the branch!</b> I, for one, welcome our new manager.`:'Game over. Back to work, I guess.')}<div class="pod">${spot(t[1],'Assistant to the Winner')}${spot(t[0],'Regional Manager')}${spot(t[2],'Warehouse Legend')}</div></section><section class="aw"><h2>Employee awards</h2>${a.map(x=>`<div class="card"><b>${x[0]}</b>${x[1]}</div>`).join('')}</section>`;
+      const t=ranked(),a=awards(t),spot=(p,l)=>`<div>${p?`${face(p.a)}<p>${(x=>x.tied?`Tied for ${x.at===2?'2nd':x.at===3?'3rd':'1st'}${x.at+x.tied>3?`, with ${x.tied} other${x.tied>1?'s':''}`:''}`:l)(placeOf(g.players,p.id,g.off?.w))}</p><p class="d">${esc(p.n)}</p><p style="font-size:.8em">${job(p)}</p><p>${p.s.toLocaleString()} points</p>`:''}</div>`;
+      stage.innerHTML=`<section>${mc(t[0]?`<b>${esc(t[0].n)} ${g.off?'won the spin-off and ':''}runs the branch!</b> I, for one, welcome our new manager.`:'Game over. Back to work, I guess.')}<div class="pod">${spot(t[1],'Assistant to the Winner')}${spot(t[0],'Regional Manager')}${spot(t[2],'Warehouse Legend')}</div></section><section class="aw"><h2>Employee awards</h2>${a.map(x=>`<div class="card"><b>${x[0]}</b>${x[1]}</div>`).join('')}</section>`;
     }
-    bar.innerHTML=`<button id="go">${g.phase==='lobby'?'Start the game':g.phase==='ask'?'Reveal the price':g.phase==='wheel'&&!g.wdone?'Finish the wheel':g.phase==='wheel'?(list()[g.idx+1]?'On to the showcase':'See who won'):g.phase==='final'?'Play again, new prizes':!g.wheeled&&(!list()[g.idx+1]||list()[g.idx+1].kind==='show')?'Spin the wheel':g.idx+1<list().length?'Next round':'See who won'}</button>${g.phase==='lobby'?'<button class="q" id="ed">Edit prizes</button>':`<span>Join with code <b>${g.code}</b></span>`}<span class="sp"></span><button class="q" id="fs">Full screen</button><button class="q" id="mu">${mute?'Sound off':'Sound on'}</button><button class="q" id="nw">New game</button>`;
-    $('#go').onclick=()=>{if(g.phase==='final'){for(const p of Object.values(g.players))p.s=0;Object.assign(g,{phase:'lobby',idx:-1,bids:{},res:{},stats:{},w:{},wheeled:false,wdone:false,at:Date.now()});deal();keep();draw();due=0}else next()};
+    bar.innerHTML=`<button id="go">${g.phase==='lobby'?'Start the game':g.phase==='ask'?'Reveal the price':g.phase==='wheel'&&!g.wdone?'Finish the wheel':g.phase==='wheel'?(list()[g.idx+1]?'On to the showcase':'See who won'):g.phase==='off'?(g.off.w?'See who won':'Finish the spin-off'):g.phase==='final'?'Play again, new prizes':!g.wheeled&&(!list()[g.idx+1]||list()[g.idx+1].kind==='show')?'Spin the wheel':g.idx+1<list().length?'Next round':'See who won'}</button>${g.phase==='lobby'?'<button class="q" id="ed">Edit prizes</button>':`<span>Join with code <b>${g.code}</b></span>`}<span class="sp"></span><button class="q" id="fs">Full screen</button><button class="q" id="mu">${mute?'Sound off':'Sound on'}</button><button class="q" id="nw">New game</button>`;
+    $('#go').onclick=()=>{if(g.phase==='final'){for(const p of Object.values(g.players))p.s=0;Object.assign(g,{phase:'lobby',idx:-1,bids:{},res:{},stats:{},w:{},off:null,wheeled:false,wdone:false,at:Date.now()});deal();keep();draw();due=0}else next()};
     if($('#ed'))$('#ed').onclick=setup;
     $('#fs').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen?.();
     $('#mu').onclick=e=>{mute=!mute;e.target.textContent=mute?'Sound off':'Sound on'};
@@ -2789,6 +2826,7 @@ function host(){
     if(g.phase==='wheel'&&!g.wdone){const l=Math.max(0,Math.ceil((g.ends-now)/1000)),c=$('#clk');if(c)c.textContent=l+' seconds';
       if(queue.length&&now>wbusy){const[id,v]=queue.shift();wbusy=now+SPIN+500;spinTo($('#bw .wheel'),v);say(`${esc(g.players[id]?.n||'Someone')} is spinning…`);const nm=esc(g.players[id]?.n||'Someone'),t=sum(W(id).v);setTimeout(()=>{if(g.phase==='wheel'&&!g.wdone&&!queue.length)say(t>100?`${nm} went over with ${t}. That one hurt.`:t===100?`${nm} hit a perfect 100! Alert corporate!`:`${nm} is sitting on ${t}.`)},SPIN)}
       if(now>g.ends+1000&&!wtimer)endWheel()}
+    if(g.phase==='off')offTick(now);
     if(now>=due){due=now+2500;send(state())}},200);
   addEventListener('keydown',e=>{if((e.key===' '||e.key==='ArrowRight')&&!e.repeat&&!$('#setup').open&&!/BUTTON|INPUT|SELECT/.test(document.activeElement.tagName)){e.preventDefault();const b=$('#go');if(!b.disabled&&g.phase!=='final')b.click()}});
   draw();
