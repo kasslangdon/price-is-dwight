@@ -2431,6 +2431,24 @@ const PRIZES=[
  {kind:'hl',art:'cube',name:"Classic Rubik's Cube",price:9.97,alt:[6.97],src:'Walmart',blurb:'Looks smart on a desk. Has been one side finished since 2009.'},
  {kind:'pick',art:'sharpie',name:'Black Sharpies, pack of 12',price:11.49,alt:[6.79,18.29],src:'Average of Staples and Office Depot',blurb:'You will own twelve for a day, and then somehow one.'},
  {kind:'bid',art:'ipod',name:'Video iPod, 30 GB, price when new in 2005',price:299,src:'Apple launch price, October 2005',blurb:'A thoughtful gift that completely ignores the $20 Secret Santa limit.'},
+ {kind:'bid',art:"postit",name:"Post-it Super Sticky notes, 12 pads",price:14.62,src:"Average of Staples, Target and Walmart",blurb:"For notes you will be too polite to say out loud."},
+ {kind:'bid',art:"tumbler",name:"Stanley Quencher tumbler, 40 oz",price:45,src:"Regular price at Stanley, Target and Dick's",blurb:"Bigger than your desk plant and better hydrated."},
+ {kind:'bid',art:"blaster",name:"Nerf six-dart blaster",price:10.24,src:"Elite 2.0 Commander, average of Target and Walmart",blurb:"Conflict resolution, approved by nobody in HR."},
+ {kind:'bid',art:"fish",name:"Big Mouth Billy Bass, the singing fish",price:49.99,src:"Same price at Walmart and Newegg",blurb:"Hang it by the copier. Deny everything."},
+ {kind:'bid',art:"cards",name:"UNO card game",price:6.99,src:"Average of Target and Walmart",blurb:"Four extra cards can end a ten-year work friendship."},
+ {kind:'bid',art:"eight",name:"Magic 8 Ball",price:10.49,src:"Average of Target and Walmart",blurb:"Makes decisions faster than upper management."},
+ {kind:'bid',art:"label",name:"Brother P-touch label maker",price:44.99,src:"PT-D220 at Walmart",blurb:"Now everyone will know whose yogurt it is."},
+ {kind:'bid',art:"mouse",name:"Logitech M185 wireless mouse",price:16.49,src:"Average of Best Buy, Staples, Target and Walmart",blurb:"Works great until someone tapes over the sensor."},
+ {kind:'bid',art:"heater",name:"Lasko ceramic space heater",price:34.97,src:"Walmart",blurb:"Ends the thermostat war and starts a circuit breaker one."},
+ {kind:'bid',art:"board",name:"Monopoly board game",price:19.98,src:"Average of Target and Walmart",blurb:"Three hours of real estate and resentment."},
+ {kind:'bid',art:"knife",name:"Victorinox Classic SD pocket knife",price:24,src:"Walmart",blurb:"Tiny scissors. Huge confidence."},
+ {kind:'bid',art:"tower",name:"Jenga",price:14.98,src:"Average of Target and Walmart",blurb:"Basically how we stack the recycling."},
+ {kind:'bid',art:"candle",name:"Yankee Candle, large jar",price:28.24,src:"Average of Target and Walmart listings",blurb:"Makes your cubicle smell like a dinner party gone wrong."},
+ {kind:'bid',art:"coffee",name:"The Office coffee maker with 2 mugs",price:42.99,src:"Average of NBC Store, Walmart and Uncanny Brands",blurb:"Brews one cup at a time, like a cry for help."},
+ {kind:'bid',art:"pint",name:"The Office \"World's Best Boss\" pint glass",price:19.95,src:"NBC Store",blurb:"For apple juice. It is strictly for apple juice."},
+ {kind:'show',art:'keurig,crock,grill',name:'The Break Room Showcase',price:161.99,src:'Keurig $80, Crock-Pot $39.25, grill $42.74',blurb:'A Keurig K-Mini, a 7-quart Crock-Pot and a George Foreman grill. The smoke alarm is not included.'},
+ {kind:'show',art:'ti,watch,paper',name:'The Accounting Showcase',price:258.11,src:'TI-84 $139.80, Casio watch $40.28, copy paper $78.03',blurb:'A TI-84 Plus CE, a Casio calculator watch and a case of copy paper. Party on a spreadsheet.'},
+ {kind:'show',art:'board,tower,cards',name:'The Game Night Showcase',price:52.44,src:'Monopoly $19.98, Jenga $14.98, UNO $6.99, Magic 8 Ball $10.49',blurb:'Monopoly, Jenga, UNO and a Magic 8 Ball. Four items! Bid on all of them together.'},
  {kind:'show',art:'chair,mug,tv',name:'The Corner Office Showcase',price:2837.98,src:'Chair $2,595, coffee maker $42.99 on average, Peacock $199.99',blurb:'A Herman Miller Aeron chair, an Office coffee maker with two mugs, and a year of ad-free Peacock. Bid on all three together!'}];
 
 const S=(b,...v)=>`<svg viewBox="0 0 200 160" aria-hidden="true">${String.raw({raw:b},...v)}</svg>`;
@@ -2446,6 +2464,21 @@ bricks:S`${[[20,96,'#c8281e'],[104,96,'#e3ad1f'],[62,50,'#0f6b66']].map(([x,y,c]
 chair:S`<path d="M62 12q38-12 76 0l-8 66H70z" fill="#3b3a38" stroke="#27180d" stroke-width="5"/><path d="M74 24h52M74 36h52M76 48h48M77 60h46" stroke="#77736b" stroke-width="2"/><path d="M52 60v26h14M148 60v26h-14" fill="none" stroke="#27180d" stroke-width="7"/><path d="M58 86h84q8 14-6 16H64q-14-2-6-16z" fill="#3b3a38"/><path d="M100 102v28M100 128l-40 14M100 128l40 14M100 128v16" stroke="#27180d" stroke-width="8"/><circle cx="58" cy="148" r="7"/><circle cx="100" cy="150" r="7"/><circle cx="142" cy="148" r="7"/>`,
 box:S`<path d="M34 60h132v84H34z" fill="#0f6b66"/><path d="M24 40h152v26H24z" fill="#17857f"/><path d="M90 40h20v104H90z" fill="#f3c64a"/><path d="M100 40q-44-34-44-10 0 14 44 10 44 4 44-10 0-24-44 10z" fill="none" stroke="#f3c64a" stroke-width="9"/>`};
 Object.assign(ART,{
+postit:S`<path d="M40 50h100v90H40z" fill="#d9a520"/><path d="M48 34h100v90H48z" fill="#e9bd33"/><path d="M56 18h100v72l-20 20H56z" fill="#ffe26b"/><path d="M156 90h-20v20z" fill="#cf9d1c"/><path d="M70 42h66M70 56h66M70 70h40" stroke="#27180d" stroke-width="4" stroke-linecap="round"/>`,
+tumbler:S`<path d="M122 6 112 40" stroke="#c8281e" stroke-width="7"/><path d="M58 40h84l-10 58h-64z" fill="#0f6b66"/><path d="M70 98h60l-5 54H75z" fill="#0b5450"/><rect x="54" y="32" width="92" height="12" rx="5" fill="#dfe9e6"/><path d="M142 54h22v40h-28" fill="none" stroke="#27180d" stroke-width="9"/>`,
+blaster:S`<path d="M14 50h118v-10h40v44h-34l12 54h-34l-12-48H70v-14H14z" fill="#2f7fb8"/><rect x="4" y="52" width="18" height="16" fill="#e8762b"/><circle cx="82" cy="68" r="24" fill="#e8762b"/><circle cx="82" cy="68" r="7" fill="#27180d"/><path d="M106 90h16v18h-12z" fill="#27180d"/><path d="M36 40h50" stroke="#f3c64a" stroke-width="8"/>`,
+fish:S`<rect x="8" y="22" width="184" height="116" rx="22" fill="#6b3d1c"/><path d="M34 82q36-42 92-24l34-22-8 44 10 38-36-18q-56 18-92-18z" fill="#6f8f4a"/><path d="M34 82q30 26 92 18l-10-24z" fill="#d7dcae"/><circle cx="60" cy="72" r="7" fill="#fff"/><circle cx="60" cy="72" r="3.5"/><path d="M34 82l22 4" stroke="#27180d" stroke-width="4"/>`,
+cards:S`<g stroke="#fff" stroke-width="5"><rect x="28" y="36" width="58" height="88" rx="8" fill="#2f7fb8" transform="rotate(-18 57 80)"/><rect x="60" y="26" width="58" height="88" rx="8" fill="#4d9a3a" transform="rotate(-4 89 70)"/><rect x="98" y="34" width="58" height="88" rx="8" fill="#c8281e" transform="rotate(14 127 78)"/></g><g fill="#fff" font-family="Impact,sans-serif" font-size="36" text-anchor="middle"><text x="56" y="96" transform="rotate(-18 57 80)">2</text><text x="88" y="84" transform="rotate(-4 89 70)">7</text><text x="127" y="91" transform="rotate(14 127 78)">5</text></g>`,
+eight:S`<circle cx="100" cy="80" r="70" fill="#1d1a22"/><ellipse cx="74" cy="38" rx="18" ry="9" fill="#5a5566" transform="rotate(-28 74 38)"/><circle cx="104" cy="82" r="34" fill="#fff"/><text x="104" y="99" text-anchor="middle" font-family="Impact,sans-serif" font-size="48" fill="#1d1a22">8</text>`,
+label:S`<path d="M46 34h20V8h68v26h20z" fill="#fff" stroke="#27180d" stroke-width="3"/><text x="100" y="27" text-anchor="middle" font-family="monospace" font-weight="700" font-size="15">MINE</text><rect x="30" y="34" width="140" height="118" rx="14" fill="#4f5560"/><rect x="44" y="46" width="112" height="26" rx="4" fill="#b8c7a0"/>${[0,1,2,3].map(y=>[0,1,2,3,4,5,6].map(x=>`<rect x="${45+x*16}" y="${82+y*15}" width="12" height="10" rx="3" fill="#e8e2d2"/>`).join('')).join('')}`,
+mouse:S`<path d="M58 66q0-54 42-54t42 54v32q0 50-42 50T58 98z" fill="#4f5560"/><path d="M100 12v58M58 70h84" stroke="#27180d" stroke-width="3"/><rect x="93" y="26" width="14" height="30" rx="7" fill="#c8281e"/>`,
+heater:S`<rect x="40" y="14" width="120" height="126" rx="14" fill="#a9a399"/><rect x="54" y="40" width="92" height="82" rx="6" fill="#5c1c10"/><path d="M60 54h80M60 68h80M60 82h80M60 96h80M60 110h80" stroke="#ff7a3c" stroke-width="6"/><circle cx="82" cy="27" r="7"/><circle cx="118" cy="27" r="7"/><rect x="52" y="140" width="96" height="10" rx="4"/>`,
+board:S`<rect x="28" y="8" width="144" height="144" fill="#cfe6d5" stroke="#27180d" stroke-width="4"/><rect x="54" y="34" width="92" height="92" fill="#e3f1e6" stroke="#27180d" stroke-width="2"/>${[0,1,2,3].map(i=>`<rect x="${54+i*23}" y="26" width="23" height="8" fill="${['#c8281e','#e3ad1f','#2f7fb8','#6a4a8f'][i]}"/><rect x="${54+i*23}" y="126" width="23" height="8" fill="${['#8a5528','#8cc4ea','#d864a0','#e8762b'][i]}"/>`).join('')}<path d="M70 104V90l12-10 12 10v14z" fill="#4d9a3a"/><rect x="104" y="60" width="26" height="26" rx="5" fill="#fff" stroke="#27180d" stroke-width="2"/><circle cx="111" cy="67" r="2.5"/><circle cx="117" cy="73" r="2.5"/><circle cx="123" cy="79" r="2.5"/>`,
+knife:S`<path d="M70 84 28 20q-10-14 6-10l52 58z" fill="#d5d8da" stroke="#27180d" stroke-width="2"/><path d="M130 84l44-58q8-12-8-6l-50 48z" fill="#d5d8da" stroke="#27180d" stroke-width="2"/><rect x="26" y="76" width="148" height="44" rx="22" fill="#c8281e"/><path d="M46 86h70" stroke="#f08a80" stroke-width="5" stroke-linecap="round"/><circle cx="182" cy="112" r="10" fill="none" stroke="#a9a399" stroke-width="5"/>`,
+tower:S`${[0,1,2,3,4,5,6,7,8].map(i=>i%2?`<rect x="${i===5?74:60}" y="${8+i*16}" width="80" height="14" fill="#dcb37a" stroke="#8a5528" stroke-width="2"/>`:[0,1,2].filter(j=>!(i===4&&j===1)).map(j=>`<rect x="${60+j*27}" y="${8+i*16}" width="26" height="14" fill="#edcb97" stroke="#8a5528" stroke-width="2"/>`).join('')).join('')}`,
+candle:S`<path d="M100 8q12 16 0 26-12-10 0-26z" fill="#ff9a3c"/><path d="M100 32v14" stroke="#27180d" stroke-width="3"/><path d="M58 40h84v14H58z" fill="#dfe9e6"/><path d="M52 54h96v88q0 10-10 10H62q-10 0-10-10z" fill="#a62a3a"/><rect x="68" y="80" width="64" height="42" rx="4" fill="#fff3e0"/><path d="M80 94h40M86 106h28" stroke="#a62a3a" stroke-width="4"/>`,
+coffee:S`<rect x="24" y="12" width="92" height="136" rx="10" fill="#3b3a38"/><rect x="38" y="52" width="64" height="70" fill="#1f1d1b"/><path d="M48 78h40v36q0 6-6 6H54q-6 0-6-6z" fill="#fff"/><path d="M68 54v18" stroke="#6b3d1c" stroke-width="5"/><circle cx="70" cy="32" r="8" fill="#c8281e"/><path d="M136 92h36v42q0 8-8 8h-20q-8 0-8-8z" fill="#fff" stroke="#27180d" stroke-width="4"/><path d="M172 102h8q10 0 10 11t-12 11h-6" fill="none" stroke="#27180d" stroke-width="5"/>`,
+pint:S`<path d="M62 12h76l-10 138H72z" fill="#dfeef2" stroke="#27180d" stroke-width="4"/><path d="M67 40h66l-7 104H74z" fill="#e3ad1f"/><path d="M64 26q12-10 24 0 12-10 24 0 12-10 24 0l-2 18H66z" fill="#fff"/><path d="m100 70 6 12 13 2-9 9 2 13-12-6-12 6 2-13-9-9 13-2z" fill="#c8281e"/>`,
 ball:S`<circle cx="100" cy="82" r="66" fill="#2f7fb8"/><path d="M42 58q58-26 116 0M36 82q64-22 128 0M42 108q58-20 116 0" fill="none" stroke="#1d5a86" stroke-width="4"/><ellipse cx="76" cy="42" rx="18" ry="9" fill="#8cc4ea" transform="rotate(-28 76 42)"/>`,
 ti:S`<rect x="60" y="4" width="80" height="152" rx="12" fill="#27180d"/><rect x="69" y="16" width="62" height="46" rx="4" fill="#cfe0ea"/><path d="M72 56q16-50 28-18t28-14" fill="none" stroke="#c8281e" stroke-width="4"/>${[0,1,2,3,4,5].map(y=>[0,1,2,3].map(x=>`<rect x="${70+x*16}" y="${72+y*13}" width="12" height="8" rx="2" fill="${y?'#e8e2d2':'#0f6b66'}"/>`).join('')).join('')}`,
 ipod:S`<rect x="56" y="4" width="88" height="152" rx="12" fill="#fff" stroke="#a9a399" stroke-width="4"/><rect x="66" y="16" width="68" height="52" rx="4" fill="#0f6b66"/><circle cx="100" cy="110" r="32" fill="#e8e2d2"/><circle cx="100" cy="110" r="12" fill="#fff"/>`});
@@ -2603,11 +2636,25 @@ function phone(){
 // ================= BIG SCREEN =================
 function host(){
   $('#host').hidden=false;const stage=$('#stage'),bar=$('#bar');
-  let g=load('tpid-host3');
+  let g=load('tpid-host4');
   if(!g||Date.now()-g.at>6*36e5)g=fresh();
-  function fresh(){const c=load('tpid-setup3');return{code:rid(4),at:Date.now(),phase:'lobby',idx:-1,players:{},bids:{},res:{},ends:0,secs:c?.secs||30,items:c?.items||PRIZES.map(p=>({...p,on:true})),stats:{}}}
+  function fresh(){const c=load('tpid-setup4');return{code:rid(4),at:Date.now(),phase:'lobby',idx:-1,players:{},bids:{},res:{},ends:0,secs:c?.secs||30,n:c?.n||10,items:c?.items||PRIZES.map(p=>({...p,on:true})),stats:{}}}
+  // Each game draws a fresh set: prizes used in recent games wait until the rest have had a turn.
+  const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
+  const near=(p,f)=>{const c=Math.round(p*100)%100;return[0,95,97,98,99].includes(c)?Math.max(0,Math.round(p*f))+(c?c/100-1:0):Math.round(p*f*100)/100};
+  const btw=(a,b)=>a+Math.random()*(b-a);
+  function draws(pool,n,used){const f=pool.filter(i=>!used.includes(i.name)),old=pool.filter(i=>used.includes(i.name));
+    return[...shuf(f.filter(i=>i.own)),...shuf(f.filter(i=>!i.own)),...shuf(old)].slice(0,n)}
+  function deal(){
+    const on=g.items.filter(i=>i.on),used=load('tpid-used')||[],a=shuf(draws(on.filter(i=>i.kind!=='show'),g.n||10,used)),q=Math.floor(a.length/4);
+    const kinds=shuf(a.map((_,i)=>i<q?'hl':i<q*2?'pick':'bid'));
+    g.deck=a.map((i,x)=>{const k=kinds[x],alt=k==='hl'?[near(i.price,Math.random()<.5?btw(.62,.84):btw(1.2,1.5))]:k==='pick'?[[near(i.price,btw(.48,.58)),near(i.price,btw(.7,.8))],[near(i.price,btw(.62,.78)),near(i.price,btw(1.28,1.5))],[near(i.price,btw(1.25,1.38)),near(i.price,btw(1.6,1.85))]][rnd(3)]:null;return{...i,kind:k,alt}});
+    g.deck.push(...draws(on.filter(i=>i.kind==='show'),1,used));
+  }
+  function markUsed(){const pool=g.items.filter(i=>i.on),now=g.deck.map(i=>i.name);let u=[...(load('tpid-used')||[]).filter(x=>!now.includes(x)),...now];
+    for(const sh of[true,false]){const p=pool.filter(i=>(i.kind==='show')===sh).map(i=>i.name);if(p.length&&p.every(x=>u.includes(x)))u=u.filter(x=>!p.includes(x)||now.includes(x))}save('tpid-used',u)}
   let closing=false,due=0;
-  const list=()=>g.items.filter(i=>i.on), cur=()=>list()[g.idx];
+  const list=()=>g.deck||(deal(),g.deck), cur=()=>list()[g.idx];
   const alts=r=>r.kind==='pick'?[r.price,...r.alt].sort((a,b)=>a-b):r.alt;
   const ranked=()=>Object.entries(g.players).map(([id,p])=>({id,...p})).sort((a,b)=>b.s-a.s);
   function state(){
@@ -2617,7 +2664,7 @@ function host(){
       ...(g.phase==='reveal'?{price:r.price,res:g.res}:{})};
   }
   const W=id=>(g.w??={})[id]||{v:[]};
-  const push=()=>{due=Math.min(due,Date.now()+350)}, keep=()=>save('tpid-host3',g);
+  const push=()=>{due=Math.min(due,Date.now()+350)}, keep=()=>save('tpid-host4',g);
   let send=link(g.code,true,onMsg);
   function onMsg(m){
     if(!m||typeof m.id!=='string'||m.id.length>12)return;
@@ -2660,6 +2707,7 @@ function host(){
     b.innerHTML=e.map(x=>`<div class="${x.n&&!x.sp&&!x.ok?'bust':x.t===100&&!x.sp?'hit':''}">${face(x.p.a)}<span>${esc(x.p.n)}</span><b>${x.sp?'…':!x.n?'':x.ok?x.t:'Over'}</b></div>`).join('')}
   function next(){
     if(g.phase==='ask')return reveal();
+    if(g.phase==='lobby')markUsed();
     if(g.phase==='wheel'&&!g.wdone)return endWheel();
     const up=list()[g.idx+1];if(!g.wheeled&&g.phase!=='final'&&Object.keys(g.players).length&&(!up||up.kind==='show'))return startWheel();
     if(g.phase==='final')return;
@@ -2695,7 +2743,7 @@ function host(){
   const cheer=()=>{const w=Object.entries(g.res).filter(x=>x[1].p&&g.players[x[0]]).sort((a,b)=>b[1].p-a[1].p);if(!w.length)return line('lose');const t=w.filter(x=>x[1].p===w[0][1].p).length;return t>1?`${t} of you got it. Suspicious. I like it.`:line('win').replace('NAME',()=>esc(g.players[w[0][0]].n))};
   function draw(){
     const r=cur();stage.className='two';stage.id='stage';
-    if(g.phase==='lobby')stage.innerHTML=`<section id="lobby">${TITLE}<div style="height:.9em"></div>${mc('Welcome! I am Stan the Stapler, and I will be holding this show together.')}<p class="how" style="margin-top:0"><b>Scan the code, type your name, and bid from your phone.</b> Closest without going over wins the round. Highest score at the end runs the branch.</p><p id="cnt" style="margin-top:1.2em;font-weight:900"></p><div class="names" id="ppl"></div></section><section class="card join">${qr()}<p>or go to <b>${esc((location.host+location.pathname).replace(/\/$/,''))}</b></p><p class="d">${esc(g.code)}</p></section>`;
+    if(g.phase==='lobby')stage.innerHTML=`<section id="lobby">${TITLE}<div style="height:.9em"></div>${mc('Welcome! I am Stan the Stapler, and I will be holding this show together.')}<p class="how" style="margin-top:0"><b>Scan the code, type your name, and bid from your phone.</b> Closest without going over wins the round. Highest score at the end runs the branch. This game: ${list().filter(i=>i.kind!=='show').length} surprise prizes, the wheel${list().some(i=>i.kind==='show')?' and a final showcase':''}.</p><p id="cnt" style="margin-top:1.2em;font-weight:900"></p><div class="names" id="ppl"></div></section><section class="card join">${qr()}<p>or go to <b>${esc((location.host+location.pathname).replace(/\/$/,''))}</b></p><p class="d">${esc(g.code)}</p></section>`;
     else if(g.phase==='ask'||g.phase==='reveal'){
       const prize=`<section class="card prize">${art(r.art)}<h2>${esc(r.name)}</h2><p>${esc(r.blurb||'')}</p></section>`;
       stage.innerHTML=prize+(g.phase==='ask'
@@ -2707,12 +2755,12 @@ function host(){
       const t=ranked(),a=awards(t),spot=(p,l)=>`<div>${p?`${face(p.a)}<p>${l}</p><p class="d">${esc(p.n)}</p><p style="font-size:.8em">${job(p)}</p><p>${p.s.toLocaleString()} points</p>`:''}</div>`;
       stage.innerHTML=`<section>${mc(t[0]?`<b>${esc(t[0].n)} runs the branch!</b> I, for one, welcome our new manager.`:'Game over. Back to work, I guess.')}<div class="pod">${spot(t[1],'Assistant to the Winner')}${spot(t[0],'Regional Manager')}${spot(t[2],'Warehouse Legend')}</div></section><section class="aw"><h2>Employee awards</h2>${a.map(x=>`<div class="card"><b>${x[0]}</b>${x[1]}</div>`).join('')}</section>`;
     }
-    bar.innerHTML=`<button id="go">${g.phase==='lobby'?'Start the game':g.phase==='ask'?'Reveal the price':g.phase==='wheel'&&!g.wdone?'Finish the wheel':g.phase==='wheel'?(list()[g.idx+1]?'On to the showcase':'See who won'):g.phase==='final'?'Play again, same people':!g.wheeled&&(!list()[g.idx+1]||list()[g.idx+1].kind==='show')?'Spin the wheel':g.idx+1<list().length?'Next round':'See who won'}</button>${g.phase==='lobby'?'<button class="q" id="ed">Edit prizes</button>':`<span>Join with code <b>${g.code}</b></span>`}<span class="sp"></span><button class="q" id="fs">Full screen</button><button class="q" id="mu">${mute?'Sound off':'Sound on'}</button><button class="q" id="nw">New game</button>`;
-    $('#go').onclick=()=>{if(g.phase==='final'){for(const p of Object.values(g.players))p.s=0;Object.assign(g,{phase:'lobby',idx:-1,bids:{},res:{},stats:{},w:{},wheeled:false,wdone:false,at:Date.now()});keep();draw();due=0}else next()};
+    bar.innerHTML=`<button id="go">${g.phase==='lobby'?'Start the game':g.phase==='ask'?'Reveal the price':g.phase==='wheel'&&!g.wdone?'Finish the wheel':g.phase==='wheel'?(list()[g.idx+1]?'On to the showcase':'See who won'):g.phase==='final'?'Play again, new prizes':!g.wheeled&&(!list()[g.idx+1]||list()[g.idx+1].kind==='show')?'Spin the wheel':g.idx+1<list().length?'Next round':'See who won'}</button>${g.phase==='lobby'?'<button class="q" id="ed">Edit prizes</button>':`<span>Join with code <b>${g.code}</b></span>`}<span class="sp"></span><button class="q" id="fs">Full screen</button><button class="q" id="mu">${mute?'Sound off':'Sound on'}</button><button class="q" id="nw">New game</button>`;
+    $('#go').onclick=()=>{if(g.phase==='final'){for(const p of Object.values(g.players))p.s=0;Object.assign(g,{phase:'lobby',idx:-1,bids:{},res:{},stats:{},w:{},wheeled:false,wdone:false,at:Date.now()});deal();keep();draw();due=0}else next()};
     if($('#ed'))$('#ed').onclick=setup;
     $('#fs').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen?.();
     $('#mu').onclick=e=>{mute=!mute;e.target.textContent=mute?'Sound off':'Sound on'};
-    $('#nw').onclick=e=>{const b=e.target;if(b.dataset.y){try{localStorage.removeItem('tpid-host3')}catch{}location.reload()}else{b.dataset.y=1;b.textContent='Sure? Clears everyone';setTimeout(()=>{delete b.dataset.y;b.textContent='New game'},3000)}};
+    $('#nw').onclick=e=>{const b=e.target;if(b.dataset.y){try{localStorage.removeItem('tpid-host4')}catch{}location.reload()}else{b.dataset.y=1;b.textContent='Sure? Clears everyone';setTimeout(()=>{delete b.dataset.y;b.textContent='New game'},3000)}};
     people();
   }
   function awards(t){const st=t.map(p=>({...(g.stats[p.id]||{}),n:esc(p.n)})),o=[];
@@ -2721,16 +2769,16 @@ function host(){
     const q=t.map(p=>({n:esc(p.n),s:g.stats[p.id]})).filter(x=>x.s&&x.s.n>=Math.ceil(list().length/2)).sort((a,b)=>a.s.time/a.s.n-b.s.time/b.s.n)[0];if(q)o.push(['Did Not Read the Question',`${q.n} answered fastest, in ${(q.s.time/q.s.n).toFixed(1)} seconds on average.`]);
     return o.length?o:[['Participation','Everyone gets a pretzel.']]}
   function setup(){const d=$('#setup');
-    d.innerHTML=`<h2>Prizes</h2><p>Untick a round to skip it, or change a name or price. Prices are averages from stores that sell to North Carolina shoppers, before sales tax.</p><div id="its"></div><div class="row"><button class="q" id="add" style="border:2px solid">Add your own prize</button><label>Seconds per round <select id="sec" style="width:auto">${[20,30,45,60].map(n=>`<option ${n===g.secs?'selected':''}>${n}</option>`).join('')}</select></label><button id="ok">Save</button><button class="q" id="rs">Restore original</button></div>`;
-    const line=(i,n)=>`<div class="it" data-n="${n}"><input type="checkbox" aria-label="Include" ${i.on?'checked':''}><input type="text" aria-label="Prize" maxlength="60" value="${esc(i.name)}"><input type="text" aria-label="Price" inputmode="decimal" value="${i.price||''}"><small>${KIND[i.kind]}</small></div>`;
+    d.innerHTML=`<h2>Prizes</h2><p>Each game draws a random set from this list and saves repeats for last. Untick anything you never want to see, or change a name or price. Prices are averages from stores that sell to North Carolina shoppers, before sales tax.</p><div id="its"></div><div class="row"><button class="q" id="add" style="border:2px solid">Add your own prize</button><label>Prizes per game <select id="npg" style="width:auto">${[5,8,10,12,15,20].map(n=>`<option ${n===(g.n||10)?'selected':''}>${n}</option>`).join('')}</select></label><label>Seconds per round <select id="sec" style="width:auto">${[20,30,45,60].map(n=>`<option ${n===g.secs?'selected':''}>${n}</option>`).join('')}</select></label><button id="ok">Save</button><button class="q" id="rs">Restore original</button></div>`;
+    const line=(i,n)=>`<div class="it" data-n="${n}"><input type="checkbox" aria-label="Include" ${i.on?'checked':''}><input type="text" aria-label="Prize" maxlength="60" value="${esc(i.name)}"><input type="text" aria-label="Price" inputmode="decimal" value="${i.price||''}"><small>${i.kind==='show'?'Final showcase':i.own?'Your prize, always picked first':'Prize'}</small></div>`;
     let tmp=g.items.map(i=>({...i}));const its=$('#its');its.innerHTML=tmp.map(line).join('');
-    $('#add').onclick=()=>{tmp.push({kind:'bid',art:'box',name:'',price:0,on:true,blurb:'A one-of-a-kind item from this very office.'});its.insertAdjacentHTML('beforeend',line(tmp.at(-1),tmp.length-1));its.lastElementChild.querySelector('input[type=text]').focus()};
+    $('#add').onclick=()=>{tmp.push({kind:'bid',own:true,art:'box',name:'',price:0,on:true,blurb:'A one-of-a-kind item from this very office.'});its.insertAdjacentHTML('beforeend',line(tmp.at(-1),tmp.length-1));its.lastElementChild.querySelector('input[type=text]').focus()};
     $('#rs').onclick=()=>{tmp=PRIZES.map(p=>({...p,on:true}));its.innerHTML=tmp.map(line).join('')};
     $('#ok').onclick=()=>{its.querySelectorAll('.it').forEach(e=>{const i=tmp[e.dataset.n],[c,n,p]=e.querySelectorAll('input'),v=parse(p.value),nm=n.value.trim();
         if(nm!==i.name||v!==i.price)i.src='';if(nm!==i.name){i.art='box';i.blurb='A one-of-a-kind item from this very office.'}i.name=nm;
-        if(v&&v!==i.price){const f=x=>Math.max(.99,Math.round(v*x)-.01);i.price=v;if(i.kind==='hl')i.alt=[Math.random()<.5?f(1.35):f(.7)];if(i.kind==='pick')i.alt=[f(.6),f(1.5)]}
+        if(v)i.price=v;
         i.on=c.checked&&!!i.name&&!!v});
-      tmp=tmp.filter(i=>i.name);tmp.sort((a,b)=>(a.kind==='show')-(b.kind==='show'));g.items=tmp;g.secs=+$('#sec').value;save('tpid-setup3',{items:g.items,secs:g.secs});keep();d.close();draw()};
+      tmp=tmp.filter(i=>i.name);tmp.sort((a,b)=>(a.kind==='show')-(b.kind==='show'));g.items=tmp;g.secs=+$('#sec').value;g.n=+$('#npg').value;deal();save('tpid-setup4',{items:g.items,secs:g.secs,n:g.n});keep();d.close();draw()};
     d.showModal()}
   let ac,mute=false;
   function beep(f,len,at=0,type='triangle'){if(mute)return;try{ac??=new AudioContext();if(ac.state==='suspended')ac.resume();const o=ac.createOscillator(),v=ac.createGain(),t=ac.currentTime+at;o.type=type;o.frequency.value=f;v.gain.setValueAtTime(.16,t);v.gain.exponentialRampToValueAtTime(.001,t+len);o.connect(v).connect(ac.destination);o.start(t);o.stop(t+len)}catch{}}
